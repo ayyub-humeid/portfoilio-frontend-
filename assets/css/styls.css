@@ -1,0 +1,749 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/Jost-Regular.ttf") format("truetype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("../fonts/Jost-Bold.ttf") format("truetype");
+  font-weight: 700;
+}
+/* thuesday night */
+@font-face {
+  font-family: "TuesdayNight";
+  src: url("../fonts/TuesdayNight-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+body {
+  font-family: "Jost", sans-serif;
+  height: 100%;
+}
+
+/* define the primary color */
+:root {
+  --primary-color: #c07f50;
+  --light-color: #1a1e21; /* text color in light mode  */
+  --dark-color: #ffffff; /* text color in dark mode  */
+  --light-background: #ffffff; /* background color in light mode  */
+  --dark-background: #0c0c0c; /* background color in dark mode */
+  --secondry-background-color-in-light: #f8f2ed;
+  --secondry-background-color-in-dark: #111111;
+}
+/* public saperator created by give it width and hight to appear  */
+.saperator {
+  background: var(--primary-color);
+  width: 35px;
+  height: 2px;
+  margin: 8px 0;
+  transition: 0.3s ease;
+}
+/* this class to hide the content */
+.hide {
+  display: none;
+}
+/* sidebar close btn and open btn   */
+
+#close {
+  position: absolute;
+  left: 285px;
+  top: 20px;
+
+  z-index: 1;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+#open {
+  position: absolute;
+  top: 10px;
+  background: none;
+  border: none;
+  z-index: 1;
+  left: 5px;
+  cursor: pointer;
+}
+
+/* create opacity classes to control the opacity */
+/* when we use the events with js i will use ClassList => add and remove to control the element */
+
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-0-1 {
+  opacity: 0.1;
+}
+.opacity-0-2 {
+  opacity: 0.2;
+}
+.opacity-0-3 {
+  opacity: 0.3;
+}
+.opacity-0-4 {
+  opacity: 0.4;
+}
+.opacity-0-5 {
+  opacity: 0.5;
+}
+.opacity-1 {
+  opacity: 1;
+}
+.opacity-2 {
+  opacity: 2;
+}
+.opacity-3 {
+  opacity: 3;
+}
+.opacity-4 {
+  opacity: 4;
+}
+/* this class to give the element capitalize probarity */
+.capitalize {
+  text-transform: capitalize;
+}
+/* this class to make the element a bolck */
+.block {
+  display: block;
+}
+.inline {
+  display: inline;
+}
+/* scroll foramt */
+
+#scroll {
+  background-color: var(--primary-color);
+  color: white;
+
+  padding: 10px 8px 15px;
+  height: 10px;
+  position: fixed;
+  bottom: 60px;
+  right: 20px;
+  margin: auto;
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* this class for landing pages title like Services ..Work  */
+.page-title {
+  margin-top: 10px;
+}
+.parent-container {
+  display: flex;
+  min-height: 100vh;
+}
+/* begin side bar */
+.sidebar {
+  height: 100vh;
+  width: 280px;
+  background-color: white;
+  position: sticky;
+  flex-shrink: 0;
+  overflow-y: auto;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 1px 0 8px #0000006b;
+  text-align: center;
+}
+.sidebar .logo {
+  color: var(--primary-color);
+
+  position: relative;
+}
+.logo p {
+  position: absolute;
+  font-family: "TuesdayNight", cursive;
+  bottom: 15px;
+  transform: skew(-10deg);
+}
+.sidebar img {
+  width: 80px;
+  height: 80px;
+  border-radius: 40px;
+}
+.sidebar ul {
+  list-style: none;
+}
+.sidebar ul li {
+  margin: 10px 0;
+}
+.sidebar ul li a {
+  text-decoration: none;
+  color: var(--light-color);
+}
+ul li a:hover,
+ul li a.active {
+  color: var(--primary-color);
+}
+/* all of next classes we need to give it text align center */
+.settings,
+.copyright,
+.sidebar ul {
+  text-align: center;
+}
+.sidebar .settings p {
+  margin-bottom: 8px;
+}
+/* end sidebar */
+
+/* the class which contains the all of pages */
+.main-content {
+  flex: 1; /* this to take all of remain space */
+}
+/* begin (home page) */
+#home {
+  height: 100vh;
+  position: relative;
+}
+#home .info {
+  position: absolute;
+  right: 110px;
+  bottom: 25px;
+  background: #ffffffcc;
+  padding: 20px;
+  width: 455px;
+  height: 180px;
+  border: #ddd solid 1px;
+  border-radius: 2px;
+}
+
+#home .info h3 {
+  margin-top: 8px;
+}
+#home .info .field {
+  font-size: 12px;
+  margin-top: 1px;
+}
+#home .info p {
+  margin: 8px 0;
+  font-size: 12px;
+}
+@media (max-width: 768px) and (max-width: 1199px) {
+  #home .info {
+    right: 15px;
+    max-width: 255px;
+  }
+  #home .details {
+    grid-template-columns: 1fr;
+  }
+  #home img {
+    max-width: 300px;
+    margin: auto;
+  }
+}
+/* end home page */
+
+/* start a bout page */
+#about {
+  padding: 50px 20px;
+  background: var(--light-background);
+  width: 100%;
+}
+
+#about .about-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 100px;
+  /* align-items: center; */
+  max-width: 85%;
+  margin: auto;
+}
+#about .info h2 {
+  margin: 10px 0;
+}
+#about .info p {
+  margin: 20px 0;
+
+  line-height: 1.6;
+}
+#about .details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 20px;
+  margin-bottom: 20px;
+}
+#about strong {
+  color: var(--primary-color);
+}
+#about .btn {
+  display: inline-block;
+  padding: 8px 18px;
+  background: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 1px;
+  transition: 0.3s ease;
+  margin-top: 10px;
+}
+#about .btn:hover {
+  background-color: #8c4e1f;
+}
+#about .image {
+  width: 200px;
+  border: 2px solid #00000012;
+
+  box-shadow: -2px 0 3px #00000014;
+  height: fit-content;
+  /* move the img to  above */
+}
+
+#about img {
+  width: 200px;
+
+  transform: translate(15px, -10px);
+}
+
+@media (max-width: 768px) and (max-width: 1199px) {
+  .sidebar {
+    display: none;
+  }
+
+  #about {
+    grid: 1fr;
+    text-align: center;
+  }
+  #about .about-content {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #about .details {
+    grid-template-columns: 1fr;
+  }
+  #about .image {
+    position: relative;
+    top: -50px;
+    margin: auto;
+  }
+}
+/* end about page */
+/* start services page */
+#services {
+  background-color: var(--secondry-background-color-in-light);
+  padding: 60px 20px;
+  height: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+
+#services .container {
+  max-width: 85%;
+  margin: auto;
+}
+#services .services-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 25px;
+  gap: 20px;
+}
+#services .services-card {
+  background-color: white;
+  padding: 20px 20px 30px;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 1px 1px 4px black;
+}
+#services .services-card .icon {
+  font-size: 70px;
+  color: #0000007d;
+}
+#services .services-card:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+#services .services-card:hover .saperator {
+  background-color: white;
+  width: 95%;
+}
+#services .services-card:hover .icon {
+  color: white;
+}
+#services .services-card:hover .service-number {
+  color: white;
+}
+
+#services .services-card p {
+  margin-bottom: 35px;
+}
+#services .services-card .service-number {
+  position: absolute;
+  bottom: 8px;
+  right: 20px;
+  font-size: 35px;
+  color: rgb(0 0 0 / 30%);
+  font-weight: bold;
+  font-family: cursive;
+}
+
+@media (max-width: 768px) and (max-width: 1199px) {
+  .sidebar {
+    text-align: center;
+    padding: 20px 0 0 0;
+  }
+  #services {
+    grid: 1fr;
+    text-align: center;
+  }
+  #services .services-content {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+/* start work page  */
+#work {
+  padding: 60px 20px;
+  height: fit-content;
+  max-width: 100%;
+  margin: auto;
+  background-color: var(--light-background);
+}
+#work .container {
+  max-width: 85%;
+  margin: auto;
+}
+#work .work-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 25px;
+  gap: 20px;
+}
+#work .work-card {
+  position: relative;
+}
+#work .work-info {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  display: flex;
+  flex-direction: column;
+  /* opacity: 0;*/
+  color: white;
+  transition: opacity 0.4s ease;
+  padding: 0 15px;
+}
+
+#work .work-card img {
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 768px) and (max-width: 1199px) {
+  #work {
+    grid: 1fr;
+    text-align: center;
+  }
+  #work .work-content {
+    grid-template-columns: 1fr;
+    margin: auto;
+    margin-top: 10px;
+  }
+}
+/* end work page */
+#blog {
+  padding: 90px 20px;
+  height: fit-content;
+  max-width: 100%;
+  background: var(--secondry-background-color-in-light);
+  margin: auto;
+}
+#blog .container {
+  max-width: 85%;
+  margin: auto;
+}
+#blog .blog-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-top: 20px;
+}
+#blog .blog-card {
+  overflow: hidden;
+}
+#blog .blog-card img {
+  transition: transform 0.5s ease;
+}
+#blog .blog-card:hover img {
+  transform: scale(1.1);
+}
+
+#blog .blog-content .blog-card .blog-info {
+  box-shadow: 1px 0 5px #00000026;
+  position: relative;
+  top: -3px;
+  border-radius: 2px;
+  padding: 5px 5px 12px 10px;
+  height: 90px;
+  overflow: auto;
+  background-color: white;
+}
+
+#blog .blog-content .blog-card .blog-info p {
+  margin-top: 8px;
+}
+.possition {
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) and (max-width: 1199px) {
+  #open {
+    display: block;
+  }
+  #blog {
+    grid: 1fr;
+    text-align: center;
+  }
+  #blog .container {
+    margin: auto;
+  }
+  #blog .blog-content {
+    grid-template-columns: 1fr;
+  }
+}
+/* end blog page */
+/* start contact section */
+#contact {
+  padding: 60px 20px;
+  margin: auto;
+  max-width: 100%;
+  background-color: var(--light-background);
+}
+#contact .container {
+  max-width: 85%;
+  margin: auto;
+}
+
+#contact .contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+#contact .contact-form {
+  width: 100%;
+}
+#contact form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#contact form .text-area {
+  grid-column: 1/-1; /* we need textarea take size of a tow columns   */
+}
+#contact textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #00000059;
+}
+#contact form input,
+textarea {
+  border: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #00000059;
+}
+input::placeholder,
+textarea::placeholder {
+  color: rgba(0, 0, 0, 0.818);
+}
+#contact form input:focus {
+  outline: none;
+}
+#contact form textarea:focus {
+  outline: none;
+}
+#contact form label {
+  position: relative;
+  top: 5px;
+}
+#contact .btn {
+  padding: 8px 18px;
+  background: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border-radius: 1px;
+  transition: 0.3s ease;
+  margin-top: 10px;
+  border: none;
+  cursor: pointer;
+}
+#contact .page-title {
+  margin-bottom: 15px;
+  width: fit-content;
+}
+#contact p {
+  margin: 20px 0;
+  color: #000000b8;
+}
+#contact .contact-info div {
+  margin: 6px 0;
+}
+@media (max-width: 768px) and (max-width: 1199px) {
+  #contact {
+    padding: 40px 20px;
+  }
+  #contact .container {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  #contact .contact-content {
+    grid-template-columns: 1fr;
+    gap: 0 10px;
+  }
+  #contact .contact-form {
+    margin-top: 20px;
+    width: 100%;
+  }
+  #contact form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  #contact textarea {
+    max-width: 100%;
+    border: none;
+    border-bottom: 1px solid;
+  }
+  #contact form .text-area {
+    grid-column: 1/1; /* we need textarea take size of a tow columns   */
+  }
+  #contact textarea {
+    width: 100%;
+  }
+  #contact .contact-info h4 {
+    margin-top: 20px;
+  }
+  #contact form input,
+  textarea {
+    width: 100%;
+    margin: 18px 0;
+  }
+}
+/* start footer */
+.footer {
+  background-color: var(--primary-color);
+  width: 100%;
+  padding: 15px 10px;
+  margin: auto;
+  color: white;
+  font-size: 12px;
+}
+.footer .container {
+  max-width: 80%;
+  margin: auto;
+}
+.footer .content {
+  display: flex;
+  justify-content: space-between;
+}
+/* end footer */
+
+/* start dark mode */
+.dark-mode {
+  background-color: var(--dark-background);
+  color: var(--dark-color);
+}
+.dark-mode #home .info,
+.dark-mode #about,
+.dark-mode .sidebar,
+.dark-mode ul li a,
+.dark-mode #services,
+.dark-mode #work,
+.dark-mode #contact {
+  background-color: var(--dark-background);
+  color: var(--dark-color);
+}
+.dark-mode #home .info {
+  border: none;
+}
+.dark-mode #about .image {
+  box-shadow: -2px 0 3px #ffffff2b;
+}
+.dark-mode #services {
+  background-color: #131111;
+}
+.dark-mode #services .services-card {
+  background-color: #222222;
+  color: var(--dark-color);
+}
+.dark-mode #services .services-card {
+  background-color: #222224;
+}
+
+.dark-mode #services .services-card:hover {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.dark-mode #services .services-card:hover .saperator {
+  background-color: white;
+  width: 95%;
+}
+
+.dark-mode #blog {
+  background-color: var(--secondry-background-color-in-dark);
+  color: var(--dark-color);
+}
+.dark-mode #blog .blog-info {
+  background-color: #1b1b1b !important;
+}
+.dark-mode #contact .contact-info p,
+.dark-mode #contact p {
+  color: var(--dark-color);
+}
+.dark-mode #contact .contact-form {
+  background-color: none;
+}
+.dark-mode #contact form input {
+  background: none;
+  border-bottom: 1px solid #ffffff38;
+}
+.dark-mode #contact textarea {
+  background: none;
+  border-bottom: 1px solid #ffffff38;
+}
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+  color: rgba(255, 255, 255, 0.876);
+}
+.dark-mode input,
+.dark-mode textarea {
+  color: white;
+  background-color: #1f1f1f; /* حسب لون الخلفية في الوضع الغامق */
+  border-color: #555; /* اختياري */
+}
+.dark-mode .sidebar img {
+  outline: 3px solid white;
+}
+.dark-mode #services .services-card .icon {
+  font-size: 70px;
+  color: var(--dark-color);
+}
+.dark-mode #services .services-card:hover .icon {
+  background-color: none;
+}
+.dark-mode #services .services-card:hover .service-number {
+  color: #ffffff61;
+}
+
+.dark-mode #services .services-card .service-number {
+  position: absolute;
+  bottom: 8px;
+  right: 20px;
+  font-size: 35px;
+  color: var(--dark-color);
+  font-weight: bold;
+  font-family: cursive;
+}
+.dark-mode ul li a:hover,
+.dark-mode ul li a.active {
+  color: var(--primary-color);
+}
